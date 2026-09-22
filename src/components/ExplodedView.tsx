@@ -14,8 +14,8 @@ const isPhone = (): boolean =>
 // scripts/build-media.mjs (FRAME_FPS * clip length).
 const FRAME_COUNT = 300;
 const FRAME_SIZE = 1080; // square canvas backing store, matches the built frames
-const SMOOTH_TIME = 0.3; // SmoothDamp follow time in s; higher = smoother/laggier
-const MAX_DT = 1 / 10; // clamp dt so a tab-away doesn't produce one huge easing step
+const PLAY_FPS = 30; // scrub playback clock: the clip's own rate (FRAME_FPS in build-media.mjs)
+const MAX_DT = 1 / 10; // clamp dt so a tab-away doesn't produce one huge catch-up step
 const SCRUB_TAIL = 0.13; // fraction of the pinned scroll to hold on the finished
 // frame after the animation completes — a breather so the wheel doesn't snap
 // straight into the next section (SECTION_VH adds this room without speeding the scrub)
@@ -57,11 +57,13 @@ export const ExplodedView: React.FC = () => {
     let cancelled = false;
 
     let target = 0;
-    let current = -1;
-    let vel = 0; // SmoothDamp velocity (progress units / s)
+    let shown = -1; // frame index on the canvas
+    let acc = 0; // frame clock: steps owed since the last one
+    let speed = 1; // playback multiplier, 1 = the clip's own speed
+    let atRest = true;
     let lastDrawn = -1;
     let raf = 0;
-    let lastT = performance.now();
+    let lastT = 0;
 
     const nearestLoaded = (idx: number): HTMLImageElement | null => {
       if (loaded[idx]) return frames[idx];
@@ -100,39 +102,48 @@ export const ExplodedView: React.FC = () => {
       target = Math.min(1, raw / (1 - SCRUB_TAIL));
     };
 
-    const tick = () => {
-      const now = performance.now();
-      const dt = Math.min((now - lastT) / 1000, MAX_DT);
+    const tick = (now: number) => {
+      // rAF's own timestamp is vsync-aligned, which keeps the frame clock's cadence even.
+      const dt = lastT ? Math.min((now - lastT) / 1000, MAX_DT) : 0;
       lastT = now;
 
-      if (current < 0) {
-        current = target; // seed on the first frame
-      } else if (dt > 0) {
-        // SmoothDamp (critically-damped filter): velocity-aware low-pass, so the
-        // robot eases in AND out with no overshoot — smoother than a plain running
-        // average, and frame-rate independent (identical on 60/120 Hz).
-        const omega = 2 / SMOOTH_TIME;
-        const x = omega * dt;
-        const expo = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
-        const change = current - target;
-        const temp = (vel + omega * change) * dt;
-        vel = (vel - omega * temp) * expo;
-        let output = target + (change + temp) * expo;
-        // Prevent overshoot past the scroll target.
-        if ((target - current > 0) === (output > target)) {
-          output = target;
-          vel = 0;
+      // Play toward the scroll target the way the video plays: one frame per tick of a
+      // PLAY_FPS clock, forward or backward, no easing. An eased follow (SmoothDamp) held
+      // frames unevenly — longer and longer toward the end of each wheel notch — which
+      // read as stutter; an even ~33 ms cadence reads as smooth. Far behind (a fast
+      // flick) it plays at 2x / 4x, with hysteresis so the rate doesn't flicker.
+      const goal = Math.round(target * (FRAME_COUNT - 1));
+      if (shown < 0) shown = goal; // seed on the first frame
+      const dist = goal - shown;
+      if (dist === 0) {
+        atRest = true;
+        acc = 0;
+        speed = 1;
+      } else {
+        const behind = Math.abs(dist) / PLAY_FPS; // seconds of animation still to play
+        if (speed === 1 && behind > 0.5) speed = 2;
+        else if (speed === 2 && behind > 1.5) speed = 4;
+        else if (speed === 4 && behind < 1) speed = 2;
+        else if (speed === 2 && behind < 0.25) speed = 1;
+        if (atRest) {
+          acc = 1; // first step lands on this refresh, so the wheel responds instantly
+          atRest = false;
+        } else {
+          acc += dt * PLAY_FPS * speed;
         }
-        current = output;
+        const steps = Math.min(Math.floor(acc), Math.abs(dist));
+        if (steps > 0) {
+          acc -= steps;
+          shown += Math.sign(dist) * steps;
+        }
       }
 
-      const idx = Math.round(current * (FRAME_COUNT - 1));
-      if (idx !== lastDrawn) {
-        draw(idx);
-        lastDrawn = idx;
+      if (shown !== lastDrawn) {
+        draw(shown);
+        lastDrawn = shown;
       }
       if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${current})`;
+        progressRef.current.style.transform = `scaleX(${shown / (FRAME_COUNT - 1)})`;
       }
       raf = requestAnimationFrame(tick);
     };
@@ -145,7 +156,7 @@ export const ExplodedView: React.FC = () => {
         img.onload = () => {
           if (cancelled) return;
           loaded[i] = true;
-          // Show real content the moment frame 0 lands, before rAF seeds current.
+          // Show real content the moment frame 0 lands, before rAF seeds `shown`.
           if (i === 0 && lastDrawn <= 0) draw(0);
         };
         img.src = frameUrl(i);

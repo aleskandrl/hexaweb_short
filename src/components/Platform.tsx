@@ -35,7 +35,7 @@ const STUDIO_LINE = 'Try our robot control system on your PC — right in the bu
 const SECTION_VH = 260;
 const HOLD_TAIL = 0.14;
 const END_WIDTH = 0.67; // final card width as a fraction of the stage
-// SmoothDamp follow time — higher = smoother/laggier grow (see ExplodedView).
+// SmoothDamp follow time — higher = smoother/laggier grow.
 // Kept tight so the grow reacts briskly the instant you start scrolling.
 const SMOOTH_TIME = 0.22;
 const MAX_DT = 1 / 10;
