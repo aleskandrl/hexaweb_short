@@ -95,12 +95,19 @@ await sharp(armPadded)
   .resize(738, 800)
   .webp({ quality: 74 })
   .toFile(out('platform-arm.webp'));
-// HexaCore: cabinet crop from the left half of the system photo.
-await sharp(SYSTEM_PHOTO)
-  .extract({ left: 640, top: 620, width: 1550, height: 1050 })
-  .resize(880, 528, { fit: 'cover' })
-  .webp({ quality: 74 })
-  .toFile(out('platform-cabinet.webp'));
+// HexaCore: the whole cabinet standing on the table (handle to the table's front edge), centred so it also
+// fits the 92:100 centre crop of the desktop tile. The arm's column and base enter the window at ~92% of its
+// width, so both edges dissolve into black (mirrored, like the LinkedIn covers) and the arm never shows.
+const cabinetFade = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="880" height="528"><defs><linearGradient id="g" x1="0" x2="1">'
+  + '<stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset="0.12" stop-color="#000" stop-opacity="0"/>'
+  + '<stop offset="0.80" stop-color="#000" stop-opacity="0"/><stop offset="0.92" stop-color="#000" stop-opacity="1"/></linearGradient></defs>'
+  + '<rect width="880" height="528" fill="url(#g)"/></svg>');
+const cabinetTile = await sharp(SYSTEM_PHOTO)
+  .extract({ left: 462, top: 710, width: 1750, height: 1050 })
+  .resize(880, 528)
+  .composite([{ input: cabinetFade }])
+  .toBuffer();
+await sharp(cabinetTile).webp({ quality: 74 }).toFile(out('platform-cabinet.webp'));
 // (HexaStudio's Platform tile is now the studio-* render, generated above — no
 // separate HMI tile.)
 
