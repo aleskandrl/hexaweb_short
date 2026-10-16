@@ -22,7 +22,7 @@ const SCRATCH = process.env.LINKEDIN_SCRATCH || path.join(ROOT, '.tmp-linkedin')
 rmSync(SCRATCH, { recursive: true, force: true });
 mkdirSync(SCRATCH, { recursive: true });
 
-const SYSTEM_PHOTO = path.join(SRC, 'hexakinetica family controller robot and tablet.png');
+const SYSTEM_PHOTO = path.join(SRC, 'hexakinetica controller and robot.png'); // same master as build-media.mjs
 const LOGO_MASTER = path.join(SRC, 'logo-master.png');
 const FONTS = path.join(ROOT, 'public', 'fonts');
 const OUT_DIR = path.join(ROOT, 'public');

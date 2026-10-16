@@ -44,7 +44,7 @@ export const Hero: React.FC = () => {
           />
           <img
             src="/media/system-hero-1600.jpg"
-            alt="The complete Hexakinetica system: HexaArm six-axis robot, HexaCore controller cabinet, and teach pendant"
+            alt="The Hexakinetica system: HexaArm six-axis robot and HexaCore controller cabinet"
             width={2560}
             height={1280}
             {...({ fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)}

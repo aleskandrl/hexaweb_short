@@ -14,7 +14,11 @@ const SRC = path.join(ROOT, 'new_pictures');
 const OUT = path.join(ROOT, 'public', 'media');
 mkdirSync(OUT, { recursive: true });
 
-const SYSTEM_PHOTO = path.join(SRC, 'hexakinetica family controller robot and tablet.png');
+// Controller cabinet (current design, no side connector panel) + arm, no tablet. Made from the 3840x2160 render
+// 3.Media/slides/main photo/IMG_20260622_184219_683_no_panel_4K.png: scaled to 4000 wide, cut to 4000x2000 at
+// y=200 and nudged 60 px left (right edge columns repeated), so cabinet and arm sit where they did in the old
+// master, every crop below still fits and the hero CTA stays clear of the robot base at 1920 wide.
+const SYSTEM_PHOTO = path.join(SRC, 'hexakinetica controller and robot.png');
 const EXPLODED_VIDEO = path.join(SRC, 'Robot_exploded_animation_1.2.mp4');
 const ARM_WRIST = path.join(SRC, 'Arm.jpg');
 const STUDIO_TABLET = path.join(SRC, 'HexaStudio Tablet.png');
