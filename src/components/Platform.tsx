@@ -12,7 +12,7 @@ const RATIO = 2888 / 1755;
 // keeping SmartScreen/Safe Browsing reputation on a trusted host, not our site.
 // It is shipped ZIPPED on purpose: browsers flag a bare .exe download but pass a
 // .zip straight through — the installer sits inside, byte-for-byte unchanged.
-const DESKTOP_VERSION = '0.1.139';
+const DESKTOP_VERSION = '0.1.237';
 const DOWNLOAD_HREF =
   'https://raw.githubusercontent.com/hexakinetica/HexaStudio-Desktop/main/installer/HexaStudioDesktop-Setup.zip';
 const DOWNLOAD_NAME = `HexaStudioDesktop-Setup-${DESKTOP_VERSION}.zip`;

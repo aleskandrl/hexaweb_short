@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { ExplodedView } from './components/ExplodedView';
 import { Market } from './components/Market';
 import { Platform } from './components/Platform';
+import { AiProgramming } from './components/AiProgramming';
 import { Lineup } from './components/Lineup';
 import { Roadmap } from './components/Roadmap';
 import { Contact } from './components/Contact';
@@ -19,6 +20,7 @@ const App: React.FC = () => {
         <ExplodedView />
         <Market />
         <Platform />
+        <AiProgramming />
         <Lineup />
         <Roadmap />
         <Contact />

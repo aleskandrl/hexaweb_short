@@ -22,6 +22,8 @@ const SYSTEM_PHOTO = path.join(SRC, 'hexakinetica controller and robot.png');
 const EXPLODED_VIDEO = path.join(SRC, 'Robot_exploded_animation_1.2.mp4');
 const ARM_WRIST = path.join(SRC, 'Arm.jpg');
 const STUDIO_TABLET = path.join(SRC, 'HexaStudio Tablet.png');
+// The arm set in the AI's logged HexaStudio commands; its Blender scene and the lettering are in new_pictures/ai-agents/scene/.
+const AI_ARM = path.join(SRC, 'AI arm.png');
 const LOGO_MASTER = path.join(SRC, 'logo-master.png');
 
 const out = (name) => path.join(OUT, name);
@@ -81,6 +83,15 @@ await sharp(STUDIO_TABLET)
   .resize({ width: 1600 })
   .jpeg({ quality: 82, mozjpeg: true })
   .toFile(out('studio-1600.jpg'));
+
+// --- AI section: the arm made of commands (3200x3200 master on pure black) ---
+// Fine lettering: a notch more quality than the photos.
+for (const width of [1600, 1000]) {
+  const base = sharp(AI_ARM).resize({ width });
+  await base.clone().avif({ quality: 58 }).toFile(out(`ai-arm-${width}.avif`));
+  await base.clone().webp({ quality: 76 }).toFile(out(`ai-arm-${width}.webp`));
+}
+await sharp(AI_ARM).resize({ width: 1000 }).jpeg({ quality: 82, mozjpeg: true }).toFile(out('ai-arm-1000.jpg'));
 
 // --- Platform tiles (see Platform.tsx for each card's ratio) ---
 // HexaArm: wrist photo framed to the card's 590:640 ratio without cutting the
