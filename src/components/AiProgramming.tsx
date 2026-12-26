@@ -17,7 +17,7 @@ const LINKS = [
 ];
 
 const PICTURE_ALT =
-  'HexaArm drawn with real HexaStudio commands: along the forearm the letters fuse into metal, and the gripper holds a carton';
+  'HexaArm drawn with real HexaStudio commands: along the forearm the letters fade into metal, and the gripper holds a carton';
 
 export const AiProgramming: React.FC = () => {
   return (

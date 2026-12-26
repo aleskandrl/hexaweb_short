@@ -16,7 +16,7 @@ Current revision: **"Investor redesign + mobile typography readability pass"** �
 | 2 | Exploded view | `ExplodedView.tsx` | Scroll-scrubbed disassembly: 420vh pinned section, wheel drives `video.currentTime` on the all-keyframe `exploded-scrub.mp4`, 4:5 crop, accent progress hairline; poster fallback under reduced motion |
 | 3 | Market | `Market.tsx` | Typographic IFR stats, no imagery |
 | 4 | Platform | `Platform.tsx` | "One system, three layers" — HexaArm / HexaCore / HexaStudio. Desktop pins ~2.4 viewports and scrubs one move: the HexaStudio tile (`/media/studio-*`) grows from its place in the row into a large panel on the left while the siblings, heading and standards strip fly back and the description + Windows 64-bit download resolve on the right; phones/reduced-motion get the static stacked layout (tablet alone in frame, copy + CTA beneath) |
-| 5 | HexaStudio × AI | `AiProgramming.tsx` (`#ai`) | "From words to motion": the arm drawn with the AI's logged HexaStudio commands, the letters fusing into metal along the forearm (`/media/ai-arm-*`), pitch, links to the film, the paper and the benchmark, three results with their limits. |
+| 5 | HexaStudio × AI | `AiProgramming.tsx` (`#ai`) | "From words to motion": the arm drawn with the AI's logged HexaStudio commands, the letters fading into metal along the forearm (`/media/ai-arm-*`), pitch, links to the film, the paper and the benchmark, three results with their limits. |
 | 6 | Lineup | `Lineup.tsx` | Typographic spec table Mini / Medium / Heavy |
 | 7 | Roadmap | `Roadmap.tsx` | Hairline timeline 2025 / 2026 [NOW] / 2027 |
 | 8 | Contact | `Contact.tsx` | Two ask rows (investors / engineers) over dimmed system photo |
