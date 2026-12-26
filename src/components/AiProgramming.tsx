@@ -72,10 +72,11 @@ export const AiProgramming: React.FC = () => {
           </div>
 
           <Reveal variant="scale-media" className="mx-auto w-full max-w-[660px] lg:mr-0">
+            {/* Not lazy: on a phone the exploded-view video above would take the connection first and leave a hole here. */}
             <picture>
               <source type="image/avif" srcSet="/media/ai-arm-1000.avif 1000w, /media/ai-arm-1600.avif 1600w" sizes="(min-width: 740px) 660px, 100vw" />
               <source type="image/webp" srcSet="/media/ai-arm-1000.webp 1000w, /media/ai-arm-1600.webp 1600w" sizes="(min-width: 740px) 660px, 100vw" />
-              <img src="/media/ai-arm-1000.jpg" alt={PICTURE_ALT} width={1600} height={1600} loading="lazy" decoding="async" className="h-auto w-full" />
+              <img src="/media/ai-arm-1000.jpg" alt={PICTURE_ALT} width={1600} height={1600} decoding="async" className="h-auto w-full" />
             </picture>
           </Reveal>
         </div>
